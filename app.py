@@ -1,6 +1,5 @@
 from flask import Flask , render_template , redirect , session , request
 from flask_session import Session
-import datetime
 from werkzeug.security import generate_password_hash as hash_pass , check_password_hash as check_pass
 from cs50 import SQL
 db = SQL("sqlite:///tasks_data.db")

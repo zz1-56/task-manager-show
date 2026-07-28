@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add Task
+{% endblock %}
+
+{% block body %}
+
+
+<!-- I used AI here for some design and for clean code -->
+<div class="container mt-5 min:width 100vh">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body p-4 p-md-5">
+                    
+                    <!-- عنوان الصفحة -->
+                    <div class="text-center mb-4">
+                        <h4 class="fw-bold text-primary">
+                            Add New Task
+                        </h4>
+                        <p class="text-muted small">Fill in the details below to create a new task.</p>
+                    </div>
+
+                    <!-- نموذج إضافة المهمة -->
+                    <form action="/add" method="post">
+                        
+                        <!-- حقل العنوان -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label text-muted small fw-bold">Task Title <span class="text-danger">*</span></label>
+                            <input autocomplete="off" autofocus class="form-control" id="title" name="title" placeholder="Enter a title for your task" type="text" required>
+                        </div>
+
+                        <!-- حقل الأولوية -->
+                        <div class="mb-3">
+                            <label for="priority" class="form-label text-muted small fw-bold">Priority</label>
+                            <select class="form-select" id="priority" name="priority">
+                                <option value="Low" selected>🟢 Low</option>
+                                <option value="Medium">🟡 Medium</option>
+                                <option value="High">🔴 High</option>
+                            </select>
+                        </div>
+
+                        <!-- حقل تاريخ الاستحقاق -->
+                        <div class="mb-4">
+                            <label for="due_date" class="form-label text-muted small fw-bold">Due Date (Optional)</label>
+                            <input class="form-control text-muted" id="due_date" name="due_date" type="date">
+                        </div>
+
+                        <!-- أزرار الإرسال والإلغاء -->
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" type="submit">
+                                Save Task
+                            </button>
+                            <a href="/" class="btn btn-light border text-muted">Cancel</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

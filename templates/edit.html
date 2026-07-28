@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Edit Task
+{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body p-4 p-md-5">
+                    
+                    <!-- Page Header -->
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold text-primary mb-1">
+                            <i class="bi bi-pencil-square me-2"></i>Edit Task
+                        </h3>
+                        <p class="text-muted small">Update the details of your task below.</p>
+                    </div>
+
+                    <!-- Edit Task Form -->
+                    {%for task in tasks%}
+                        <form action="/edit/{{ task.id }}" method="post">
+                        
+                        <!-- Title Field -->
+                        
+                            <div class="mb-3">
+                                <label for="title" class="form-label text-muted small fw-bold">Task Title <span class="text-danger">*</span></label>
+                                <input autocomplete="off" class="form-control" id="title" name="title" placeholder="e.g., Update project docs" type="text" value="{{ task.title }}" required>
+                            </div>
+
+                        <!-- Priority Field -->
+                        
+                            <div class="mb-3">
+                                <label for="priority" class="form-label text-muted small fw-bold">Priority</label>
+                                <select class="form-select" id="priority" name="priority">
+                                    <option value="Low" {% if task.priority == 'Low' %} selected{% endif %}>🟢 Low</option>
+                                    <option value="Medium" {% if task.priority == 'Medium' %}selected{% endif %}>🟡 Medium</option>
+                                    <option value="High" {% if task.priority == 'High' %}selected{% endif %}>🔴 High</option>
+                                </select>
+                            </div>
+
+                            <!-- Due Date Field -->
+                            <div class="mb-4">
+                                <label for="due_date" class="form-label text-muted small fw-bold">Due Date (Optional)</label>
+                                <input class="form-control text-muted" id="due_date" name="due_date" type="date" value="{{ task.due_date }}">
+                            </div>
+                        {%endfor%}
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-check2 me-1"></i> Save Changes
+                            </button>
+                            <a href="/" class="btn btn-light border text-muted">Cancel</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

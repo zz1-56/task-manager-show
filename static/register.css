@@ -1,0 +1,43 @@
+body {
+background-color: #f4f7f6; 
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.login-container {
+width: 100%;
+max-width: 400px; 
+padding: 15px;
+}
+.card {
+border: none;
+border-radius: 15px; 
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+}
+.btn-primary {
+background-color: #0d6efd;
+border: none;
+border-radius: 8px; 
+padding: 12px;
+font-weight: 600;
+letter-spacing: 0.5px;
+}
+.btn-primary:hover {
+background-color: #0b5ed7;
+box-shadow: 0 2px 8px rgba(13, 110, 253, 0.4);
+}
+.form-control {
+border-radius: 8px;
+padding: 10px 15px;
+border: 1px solid #ced4da;
+}
+.form-control:focus {
+box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15); 
+}
+.brand-title {
+color: #2c3e50;
+font-weight: 800;
+letter-spacing: -0.5px;
+}
